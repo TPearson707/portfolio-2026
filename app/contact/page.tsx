@@ -1,12 +1,29 @@
 "use client"
 
-import { Box, Button, Center, Heading, Text } from "@chakra-ui/react";
+import { Box, Button, Center, Container, Flex, Field, Heading, Image, Input, Stack, Text, Textarea } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form"
 
+import contactPhoto from "@/public/images/contact-photo.png";
+
+interface FormValues {
+    fname: string;
+    lname: string;
+    email: string;
+    message: string;
+}
 
 export default function Contact() {
 
     const [visible, setVisible] = useState(false);
+
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<FormValues>()
+
+    const onSubmit = handleSubmit((data) => console.log(data));
 
     useEffect(() => {
         // flip opacity on the next frame so the transition actually runs
@@ -15,25 +32,91 @@ export default function Contact() {
     }, []);
 
     return (
-        <Center minH="80vh" opacity={visible ? 1 : 0} transition="opacity 0.6s ease">
-            <Box
-                bg="bg.panel"
-                borderWidth="1px"
-                borderColor="border"
-                rounded="md"
-                p={8}
-                maxW="2xl"
-                textAlign="center"
-            >
-                <Heading size="md" color="nesRed.500" mb={4}>
-                THE REAL BARENZIAH
-                </Heading>
-                <Text color="fg.muted" fontStyle="italic">
-                {/* Paste the book passage here */}
-                [ book text goes here ]
-                </Text>
-            </Box>
-        </Center>
+
+        <Box
+            maxW="95%"
+            mx="auto"
+            bg="bg.panel"
+            borderWidth="1px"
+            borderColor="border"
+            rounded="md"
+            p={8}
+            mt={4}
+            textAlign="center"
+        >
+
+            <Heading size="md" color="nesRed.500" mb={4}>
+                Let's Connect!
+            </Heading>
+            
+
+                <Center minH="80vh" opacity={visible ? 1 : 0} transition="opacity 0.6s ease" bg="bg.panel" borderTopWidth="1px" borderBottomWidth="1px" borderColor="border" rounded="md">
+                    <Flex justify="space-between">   
+                        <Image rounded="md" w="400px" h="400px" src={contactPhoto.src} alt="WFH" />
+
+                        <Container maxW="lg" bg="bg.panel" borderTopWidth="1px" borderBottomWidth="1px" borderColor="border" rounded="md">
+                        <form onSubmit={onSubmit}>
+                            <Stack gap={4} align="flex-start" maxW="sm">
+
+                                {/* First name last name container */}
+                                <Flex gap={4} mt="4">
+                                    <Field.Root invalid={!!errors.fname}>
+                                        <Field.Label>
+                                            First Name
+                                        </Field.Label>
+                                        <Input 
+                                            variant="outline" 
+                                            placeholder="First Name..."  
+                                            { ...register("fname", { required: "First name is required" })}    
+                                        />
+                                        <Field.ErrorText>{errors.fname?.message}</Field.ErrorText>
+                                    </Field.Root>
+
+                                    <Field.Root invalid={!!errors.lname}>
+                                        <Field.Label>
+                                            Last Name
+                                        </Field.Label>
+                                        <Input 
+                                            variant="outline" 
+                                            placeholder="Last Name..." 
+                                            { ...register("lname", { required: "Last name is required" })}
+                                        />
+                                        <Field.ErrorText>{errors.lname?.message}</Field.ErrorText>
+                                    </Field.Root>
+                                </Flex>
+
+                                    <Field.Root invalid={!!errors.email}>
+                                        <Field.Label>
+                                            Email
+                                        </Field.Label>
+                                        <Input 
+                                            variant="outline" 
+                                            placeholder="Email..." 
+                                            { ...register("email", { required: "Email is required" })}    
+                                        />
+                                        <Field.ErrorText>{errors.email?.message}</Field.ErrorText>
+                                    </Field.Root>
+
+                                <Field.Root invalid={!!errors.message}>
+                                    <Field.Label>
+                                        Message
+                                    </Field.Label>
+                                    <Textarea 
+                                        variant="outline" 
+                                        placeholder="Message..." 
+                                        minH={200}
+                                        { ...register("message", { required: "Message is required" })}
+                                    />
+                                    <Field.ErrorText>{errors.message?.message}</Field.ErrorText>
+                                </Field.Root>
+                                <Button type="submit" mb={4}>Submit</Button>
+                            </Stack>
+                        </form>
+                        </Container>
+
+                    </Flex>
+                </Center>
+        </Box>
   
     );
 }

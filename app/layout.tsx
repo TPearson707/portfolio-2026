@@ -3,7 +3,10 @@ import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import { Provider } from "@/components/ui/provider";
 
+import { Box } from "@chakra-ui/react";
+
 import Navbar  from "@/components/ui/topnav/navbar"
+import Footer from "@/components/ui/footer/footer"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,7 +46,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <Provider>
           <Navbar></Navbar>  
-          {children}
+          <Box as="main" flex="1">{children}</Box>
+          <Footer></Footer>
         </Provider>
       </body>
     </html>
