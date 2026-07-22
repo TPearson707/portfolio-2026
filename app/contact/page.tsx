@@ -16,14 +16,30 @@ interface FormValues {
 export default function Contact() {
 
     const [visible, setVisible] = useState(false);
+    const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        formState: { errors, isSubmitting },
     } = useForm<FormValues>()
 
-    const onSubmit = handleSubmit((data) => console.log(data));
+    const onSubmit = async (data: FormValues) => {
+        const res = await fetch("/api/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json"},
+            body: JSON.stringify(data),
+        });
+
+        if (res.ok) {
+            // reset(); // clear form
+            // show success message\
+            setStatus("success");
+        } else {
+            // show error message
+            setStatus("error");
+        }
+    }
 
     useEffect(() => {
         // flip opacity on the next frame so the transition actually runs
@@ -55,7 +71,7 @@ export default function Contact() {
                         <Image rounded="md" w="400px" h="400px" src={contactPhoto.src} alt="WFH" />
 
                         <Container maxW="lg" bg="bg.panel" borderTopWidth="1px" borderBottomWidth="1px" borderColor="border" rounded="md">
-                        <form onSubmit={onSubmit}>
+                        <form onSubmit={handleSubmit(onSubmit)}>
                             <Stack gap={4} align="flex-start" maxW="sm">
 
                                 {/* First name last name container */}
@@ -109,7 +125,9 @@ export default function Contact() {
                                     />
                                     <Field.ErrorText>{errors.message?.message}</Field.ErrorText>
                                 </Field.Root>
-                                <Button type="submit" mb={4} colorPalette="nesRed" variant="solid">Submit</Button>
+                                <Button type="submit" loading={isSubmitting} colorPalette="nesRed" variant="solid">Send</Button>
+                                {status === "success" && <Text color="green.500" mb={4} >Thanks! Your message was sent.</Text>}
+                                {status === "error" && <Text color="nesRed.500" mb={4} >Something went wrong. Try again.</Text>}
                             </Stack>
                         </form>
                         </Container>
