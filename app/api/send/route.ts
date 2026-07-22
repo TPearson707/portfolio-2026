@@ -10,7 +10,7 @@ export async function POST(request: Request) {
 
     try {
         const { data, error } = await resend.emails.send({
-            from: 'Acme <onboarding@resend.dev>',
+            from: '<contact@tpearson707.dev>',
             to: ['pearsonthomas0@gmail.com'],
             subject: `Portfolio contact from ${fname}  ${lname}`,
             react: EmailTemplate({ email, message}),
