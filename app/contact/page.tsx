@@ -125,7 +125,7 @@ export default function Contact() {
                                     />
                                     <Field.ErrorText>{errors.message?.message}</Field.ErrorText>
                                 </Field.Root>
-                                <Button type="submit" loading={isSubmitting} colorPalette="nesRed" variant="solid">Send</Button>
+                                <Button type="submit" loading={isSubmitting} mb={4} colorPalette="nesRed" variant="solid">Send</Button>
                                 {status === "success" && <Text color="green.500" mb={4} >Thanks! Your message was sent.</Text>}
                                 {status === "error" && <Text color="nesRed.500" mb={4} >Something went wrong. Try again.</Text>}
                             </Stack>
