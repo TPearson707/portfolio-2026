@@ -109,7 +109,7 @@ export default function Contact() {
                                     />
                                     <Field.ErrorText>{errors.message?.message}</Field.ErrorText>
                                 </Field.Root>
-                                <Button type="submit" mb={4}>Submit</Button>
+                                <Button type="submit" mb={4} colorPalette="nesRed" variant="solid">Submit</Button>
                             </Stack>
                         </form>
                         </Container>
