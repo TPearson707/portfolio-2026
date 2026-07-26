@@ -21,6 +21,7 @@ export default function Contact() {
     const {
         register,
         handleSubmit,
+        reset,
         formState: { errors, isSubmitting },
     } = useForm<FormValues>()
 
@@ -32,7 +33,7 @@ export default function Contact() {
         });
 
         if (res.ok) {
-            // reset(); // clear form
+            reset(); // clear form
             // show success message\
             setStatus("success");
         } else {
@@ -67,8 +68,8 @@ export default function Contact() {
             
 
                 <Center minH="80vh" opacity={visible ? 1 : 0} transition="opacity 0.6s ease" bg="bg.panel" borderTopWidth="1px" borderBottomWidth="1px" borderColor="border" rounded="md">
-                    <Flex justify="space-between">   
-                        <Image rounded="md" w="400px" h="400px" src={contactPhoto.src} alt="WFH" />
+                    <Flex justify="center" alignItems="center" gap={12}>   
+                        <Image rounded="md" w="500px" h="500px" src={contactPhoto.src} alt="WFH" />
 
                         <Container maxW="lg" bg="bg.panel" borderTopWidth="1px" borderBottomWidth="1px" borderColor="border" rounded="md">
                         <form onSubmit={handleSubmit(onSubmit)}>
