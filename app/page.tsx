@@ -1,8 +1,11 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Box, Button, Center, Container, Flex, Heading, Text } from "@chakra-ui/react";
+import { Box, Button, Center, Container, DownloadTrigger, Flex, Heading, Link, Text } from "@chakra-ui/react";
 import { Autour_One } from "next/font/google";
+
+import { RiDownload2Line } from "react-icons/ri";
+import { FaGithub } from "react-icons/fa";
 
 import FeaturedProjects from "@/components/ui/featured-projects/featured-projects"
 
@@ -79,11 +82,26 @@ function HomeContent() {
           Software Engineer by day | Game Developer by night
         </Heading>
 
-        <Container maxW="lg" bg="bg.panel" borderTopWidth="1px" borderBottomWidth="1px" borderColor="border" rounded="md">
+        <Container maxW="lg" bg="bg.panel" borderTopWidth="1px" borderBottomWidth="1px" borderColor="border" rounded="md" mb={4}>
           <Text fontSize={18} color="fg.default">
             I am a full-stack Software Engineer coming up on 2 years of experience with a burning passion for game development. For the past year I have been spending my nights building games in Unity, C++/SFML, and Creation Kit. Welcome to my humble abode!
           </Text>
         </Container>
+
+            <Flex justify="center" gap={4}>
+
+                <Button asChild size="sm" colorPalette="nesRed" variant="outline">
+                  <a href="/pdf/ThomasPortfolioResume.pdf" download="ThomasPearsonResume.pdf">
+                    <RiDownload2Line /> Resume
+                  </a>
+                </Button>
+
+              <Button asChild size="sm" colorPalette="nesRed" variant="outline">
+                <a href="https://github.com/TPearson707" target="_blank" rel="noopener noreferrer">
+                    <FaGithub /> GitHub
+                </a>
+             </Button>
+            </Flex>
       </Box>
 
       <Box

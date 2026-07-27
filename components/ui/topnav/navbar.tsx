@@ -30,7 +30,7 @@ export default function Navbar() {
       justify="space-between"
     >
       <Heading size="md" color="nesRed.500" letterSpacing="wide">
-        THOMAS.DEV
+        TPEARSON707.DEV
       </Heading>
 
       {/* Desktop links — hidden below md */}
