@@ -1,4 +1,7 @@
-import { Box, Button, Container, Drawer, Flex, Heading, IconButton, Link, Portal, Stack } from "@chakra-ui/react";
+import { Box, Button, Container, Drawer, Flex, Heading, HStack, IconButton, Link, Portal, Separator, Stack, Text } from "@chakra-ui/react";
+
+import { FaGithub } from "react-icons/fa";
+import { FaLinkedin } from "react-icons/fa";
 
 
 const links = [
@@ -33,17 +36,30 @@ export default function Footer() {
                 mb={4}
                 mx="auto"
             >
-                Navigation
+                You've Reached The End
             </Heading>
 
             <Container maxW="lg" bg="bg.panel" borderTopWidth="1px" borderBottomWidth="1px" borderColor="border" rounded="md" mb={4}>
-                <Flex gap={2} align="center" display={{ base: "none", md: "flex" }} justify="space-between">
-                    {links.map(({label, href}) => (
-                        <Button key={href} colorPalette="nesRed" variant="ghost">
-                            <Link href={href} color="nesRed.500" textDecoration="none">{label}</Link>
-                        </Button>
-                    ))}
-                </Flex>
+
+                <Text fontSize="sm" color="fg.muted" textAlign="center" py={2}>
+                    © {new Date().getFullYear()} Thomas Pearson. All rights reserved.
+                </Text>
+
+                <HStack gap="4" alignItems="center" justifyContent="center" pb={2}>
+                    <Button asChild size="sm" colorPalette="nesRed">
+                        <a href="https://www.linkedin.com/in/thomas-e-pearson/" target="_blank" rel="noopener noreferrer">
+                            <FaLinkedin />
+                        </a>
+                    </Button>
+
+                    <Separator orientation="vertical" height="8" />
+
+                    <Button asChild size="sm" colorPalette="nesRed">
+                        <a href="https://github.com/TPearson707" target="_blank" rel="noopener noreferrer">
+                            <FaGithub />
+                        </a>
+                    </Button>
+                </HStack>
             </Container>
 
         </Flex>
