@@ -266,7 +266,8 @@ export default function About() {
                                 </Flex>
 
                                 <List.Root pl="0.5in" gap={1}>
-                                    <List.Item>Inspired by the Enchanted Forest Chronicles books, I'm designing a quest mod to discover a tavern lost to time for Skyrim using Bethesda's Creation Kit. The player will find a book within the world which will lead them to an ancient dungeon where they will uncover Rainsong Tavern run by Ashryn under her dragon manager.</List.Item>
+                                    <List.Item>Inspired by the Enchanted Forest Chronicles books, I'm designing a quest mod to discover a tavern lost to time for Skyrim using Bethesda's Creation Kit.</List.Item>
+                                    <List.Item>The player will find a book within the world which will lead them to an ancient dungeon where they will uncover Rainsong Tavern run by Ashryn under her dragon manager.</List.Item>
                                 </List.Root>
 
                             </Box>
